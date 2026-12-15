@@ -258,9 +258,7 @@ push_proceed( SPU* spu, size_t* PC, stream* assembler, instruct* comm, size_t* o
     assert( offset );
     assert( ostream_list );
 
-
     double value = 0;
-
 
     if ( *( assembler->virt_mem + *offset ) == '[' )
     {
@@ -316,4 +314,30 @@ pop_proceed( SPU* spu, size_t* PC, stream* assembler, instruct* comm, size_t* of
         print_byn( ostream_list, spu->byte_code.virt_mem, comm, value, assembler->virt_mem + *offset, *PC );
 
 
+}
+
+
+
+void
+move_proceed ( SPU* spu, size_t* PC, stream* assembler,
+               instruct* comm, size_t* offset, size_t* line, FILE* ostream_list )
+{
+    int64_t reg1 = 0, reg2 = 0;
+    *( instruct* ) ( spu->byte_code.virt_mem + *PC ) = *comm;
+
+    if ( check_arg( assembler->virt_mem + *offset ) )
+    {
+        reg1 = get_register( spu->byte_code.virt_mem + *offset, line );
+        *offset += 3;
+        *( stack_data* ) ( spu->byte_code.virt_mem + *PC + COMM_SIZE ) = reg1;
+        *PC += ARG_SIZE;
+
+        move_offset( assembler, offset, line );
+
+        reg2 = get_register( spu->byte_code.virt_mem + *offset, line );
+        *offset += 3;
+        *( stack_data* ) ( spu->byte_code.virt_mem + *PC + COMM_SIZE ) = reg2;
+        *PC += ARG_SIZE;
+    }
+    move_offset( assembler, offset, line );
 }

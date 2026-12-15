@@ -29,11 +29,23 @@ print_reg( FILE* ostream, stack_data reg )
             fprintf( ostream, " RDX" );
             break;
         case REX:
+            fprintf( ostream, " REX" );
+            break;
         case RSI:
+            fprintf( ostream, "RSI" );
+            break;
         case RSP:
+            fprintf( ostream, "RSP" );
+            break;
         case RBP:
+            fprintf( ostream, "RBP" );
+            break;
         case RCP:
-
+            fprintf( ostream, "RCP" );
+            break;
+        default:
+            printlg( "Error: incorrect register number" );
+            return;
 
     }
 
@@ -227,5 +239,7 @@ disassemble( char* code, size_t size, FILE* ostream )
                 fprintf( stderr, "Disassembler failure: Unknown comm\n" );
                 return Failure;
 
+        }
     }
+    return Success;
 }

@@ -14,6 +14,7 @@
 ///Func optcodes
 enum codes
 {
+    MOVE = -5,
     MUSC = -4,
     IN   = -3,
     SQRT = -2,

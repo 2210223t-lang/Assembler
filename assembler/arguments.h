@@ -49,3 +49,7 @@ push_proceed( SPU* spu, size_t* PC, stream* assembler, instruct* comm, size_t* o
 
 void
 pop_proceed( SPU* spu, size_t* PC, stream* assembler, instruct* comm, size_t* offset, size_t* line, FILE* ostream_list );
+
+
+void
+move_proceed ( SPU* spu, size_t* PC, stream* assembler, instruct* comm, size_t* offset, size_t* line, FILE* ostream_list );
