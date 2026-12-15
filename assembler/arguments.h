@@ -44,7 +44,7 @@ mem_proceed ( stream* assembler, size_t* offset, size_t line, FILE* list, char* 
 
 
 void
-push_proceed( SPU* spu, size_t* PC, stream* assembler, instruct* comm, size_t* offset, size_t line, FILE* ostream_list );
+push_proceed( SPU* spu, size_t* PC, stream* assembler, instruct* comm, size_t* offset, size_t* line, FILE* ostream_list );
 
 
 void

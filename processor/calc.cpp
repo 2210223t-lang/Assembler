@@ -160,6 +160,11 @@ Start_Calc ( SPU* spu )
                 spu->PC += COMM_SIZE;
                 break;
 
+            case MOVE:
+                spu->PC += COMM_SIZE;
+                move_execute( code, spu );
+                break;
+
             case OUT:
                 out( &spu->stk );
                 spu->PC += COMM_SIZE;

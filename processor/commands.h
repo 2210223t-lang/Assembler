@@ -154,3 +154,6 @@ push_execute ( instruct command, instruct* code, SPU* spu );
 
 void
 music ();
+
+void
+move_execute ( instruct* code, SPU* spu );

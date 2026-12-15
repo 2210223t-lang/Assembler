@@ -493,3 +493,15 @@ music ()
     else
         fprintf( stderr, RED "Then fuckout stupid kid.\n" reset );
 }
+
+
+void
+move_execute ( instruct* code, SPU* spu )
+{
+
+    *( spu->registers + *( ( stack_data* ) ( code + spu->PC ) ) ) =
+    *( spu->registers + *( ( stack_data* ) ( code + spu->PC + ARG_SIZE ) ) );
+
+    spu->PC += 2 * ARG_SIZE;
+    printlg( "Successfully moved data.\n\n" );
+}

@@ -249,7 +249,7 @@ mem_proceed ( stream* assembler, size_t* offset, size_t line, FILE* list, char* 
 
 
 void
-push_proceed( SPU* spu, size_t* PC, stream* assembler, instruct* comm, size_t* offset, size_t line, FILE* ostream_list )
+push_proceed( SPU* spu, size_t* PC, stream* assembler, instruct* comm, size_t* offset, size_t* line, FILE* ostream_list )
 {
     assert( spu );
     assert( PC );
@@ -327,14 +327,14 @@ move_proceed ( SPU* spu, size_t* PC, stream* assembler,
 
     if ( check_arg( assembler->virt_mem + *offset ) )
     {
-        reg1 = get_register( spu->byte_code.virt_mem + *offset, line );
+        reg1 = get_register( spu->byte_code.virt_mem + *offset, *line );
         *offset += 3;
         *( stack_data* ) ( spu->byte_code.virt_mem + *PC + COMM_SIZE ) = reg1;
         *PC += ARG_SIZE;
 
         move_offset( assembler, offset, line );
 
-        reg2 = get_register( spu->byte_code.virt_mem + *offset, line );
+        reg2 = get_register( spu->byte_code.virt_mem + *offset, *line );
         *offset += 3;
         *( stack_data* ) ( spu->byte_code.virt_mem + *PC + COMM_SIZE ) = reg2;
         *PC += ARG_SIZE;
