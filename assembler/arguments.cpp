@@ -263,7 +263,7 @@ push_proceed( SPU* spu, size_t* PC, stream* assembler, instruct* comm, size_t* o
     if ( *( assembler->virt_mem + *offset ) == '[' )
     {
         comm->ram = true;
-        if ( mem_proceed( assembler, offset, line, ostream_list, spu->byte_code.virt_mem, comm, PC ) == Failure )
+        if ( mem_proceed( assembler, offset, *line, ostream_list, spu->byte_code.virt_mem, comm, PC ) == Failure )
             spu->status = Failure;
     }
     else if ( mscan_double( assembler->virt_mem + *offset, &value ) == Success )
@@ -275,7 +275,7 @@ push_proceed( SPU* spu, size_t* PC, stream* assembler, instruct* comm, size_t* o
     else
     {
         comm->reg = true;
-        value = get_register( assembler->virt_mem + *offset, line );
+        value = get_register( assembler->virt_mem + *offset, *line );
         if ( value == INCORRECT_REGISTER )
             spu->status = Failure;
         print_byn( ostream_list, spu->byte_code.virt_mem, comm, value, assembler->virt_mem + *offset, *PC );

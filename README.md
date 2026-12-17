@@ -9,7 +9,7 @@
 
 # Assembler
 Repo provide user with tools for a custom stack-based assembler language.
-Pequliarity of this assmebler is a huge variety of usefull features, which can be used in different situations, supporting developers in every kind of situation.
+Peculiarity of this assembler is a huge variety of useful features, which can be used in different situations, supporting developers in every kind of situation.
 
 
 ## Possible usage
@@ -21,7 +21,7 @@ Repo contains strong debugging tool, which is an amazing example for a beginner 
 ### Structure
 ```spu
 |
-├── execute.cpp <-- runs programm
+├── execute.cpp <-- runs program
 |
 ├── assembler <-- contains assembling func
 |   |
@@ -37,7 +37,7 @@ Repo contains strong debugging tool, which is an amazing example for a beginner 
 |
 ├── disassembler <--- Disassembling func
 |   |
-|   ├── disasm.cpp <--- Disasembling func
+|   ├── disasm.cpp <--- Disassembling func
 |   └── disasm.h
 |
 |
@@ -49,7 +49,7 @@ Repo contains strong debugging tool, which is an amazing example for a beginner 
 |   ├── calc.cpp        <--- Processor main functions
 |   ├── calc.h
 |   |
-|   ├── commands.cpp    <--- All available commands realisation
+|   ├── commands.cpp    <--- All available commands realization
 |   └── commands.h
 |
 |
@@ -70,14 +70,14 @@ All available commands
 3.  HLT - Exit
 4.  PUSH - Pushes argument into stack
 5.  ADD - Summarizes last 2 elements of stack
-6.  DIV - Divides last 2 elemensts of stack
+6.  DIV - Divides last 2 elements of stack
 7.  OUT - Prints last element of stack
-8.  POP - Pops last element of stack ( into argument ( register of memory adress ) )
+8.  POP - Pops last element of stack ( into argument ( register of memory address ) )
 9.  SUB - Subtract last 2 elements of stack
 10. FACT - Calculates factorial of last element in stack ( if decimal )
 11. MULT - Multiplies last 2 elements of stack
 12. REST - Cleans stack values
-13. JMP - Jumps into argument adress
+13. JMP - Jumps into argument address
 14. SQR - Calculates square root of last element in stack
 15. CALL - Calls function, specified in argument
 16. RET - Returns to place, where were called( for functions )

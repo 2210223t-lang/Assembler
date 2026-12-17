@@ -2,7 +2,7 @@
 
 #include "../stack.h"
 
-#define logger_name "log"
+#define logger_name "log.html"
 
 int logger_open();
 void printlg( const char* text, ... );

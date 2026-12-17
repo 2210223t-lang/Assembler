@@ -109,7 +109,7 @@ assemble ( char filename[ PATH_MAX ] )
             comm = { .num = PUSH };
             push_proceed( &spu, &PC, &assembler, &comm, &offset, &line, ostream_list );
         }
-        if ( !my_strcmp( comm_point, "MOVE" ) )
+        else if ( !my_strcmp( comm_point, "MOVE" ) )
         {
             move_offset( &assembler, &offset, &line );
 

@@ -11,7 +11,7 @@
 #include "asm_uitility.h"
 #include "../assembler/arguments.h"
 #include "../Stack/utility/colours.h"
-
+#include "../Stack/utility/Utility.h"
 
 #define DEPTH 6
 
@@ -370,6 +370,7 @@ in ( SPU* spu )
 
     double temp1 = 0;
 
+    printf( "Enter variable: " );
     if ( scanf( "%lf", &temp1 ) == -1 )
     {
         printlg( "Incorrect console input.\n\n" );

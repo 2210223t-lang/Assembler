@@ -16,11 +16,11 @@
 #include "commands.h"
 #include "calc.h"
 #include "../assembler/arguments.h"
-
+#include "../Stack/utility/Utility.h"
 
 
 void
-Terminal ( int argc, char** argv, char input[ PATH_MAX ] )
+Terminal ( int argc, char** argv, char* input )
 {
     assert( argv );
     assert( input );
@@ -31,7 +31,7 @@ Terminal ( int argc, char** argv, char input[ PATH_MAX ] )
     int check = 0;
     bool keepgoing = true;
 
-    while ( keepgoing && ( check = getopt_long_only( argc, argv, "io", long_options, NULL ) ) != -1 )
+    while ( keepgoing && ( check = getopt_long_only( argc, argv, ":i", long_options, NULL ) ) != -1 )
     {
 
         switch ( check )
